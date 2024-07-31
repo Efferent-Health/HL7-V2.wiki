@@ -1,5 +1,3 @@
-# Documentation
-
 ## Object construction
 
 ### Create a Message object and pass a raw HL7 message in text format
