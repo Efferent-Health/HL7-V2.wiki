@@ -58,6 +58,13 @@ Under certain conditions, it may be convenient to bypass the validation of the H
 Message  message = new Message(strMsg)
 message.ParseMessage(true);
 ````
+
+### Serialization
+
+A message can be serialized as a string by using the `Message.SerializeMessage()` method. The method accepts an optional boolean argument for enabling validation before serializing.
+
+This flag is useful for some scenarios where it is needed to validate a message against its original value.
+
 ## Accessing Segments
 
 ### Get list of all segments
@@ -323,7 +330,7 @@ orcSegment.Fields(12).Components(8).Value = ""; // should be removed because tra
 orcSegment.Fields(12).RemoveEmptyTrailingComponents();
 message.AddNewSegment(orcSegment);
 
-string serializedMessage = message.SerializeMessage(false);
+string serializedMessage = message.SerializeMessage();
 ```
 
 ### Remove a Segment
