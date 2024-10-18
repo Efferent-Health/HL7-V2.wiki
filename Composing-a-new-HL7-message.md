@@ -3,7 +3,7 @@
 ### Create an empty Message object 
 
 ````cSharp
-Message message = new Message(strMsg);
+Message message = new Message();
 `````
 
 ### Adding a message header
