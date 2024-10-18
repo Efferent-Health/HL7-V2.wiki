@@ -303,7 +303,7 @@ string strUpdatedMsg = message.SerializeMessage();
 var message = new Message();
 
 // create ORC segment
-var orcSegment = new Segment("ORC", new HL7Encoding());
+var orcSegment = new Segment("ORC", message.Encoding);
 
 // add fields
 for (int eachField = 1; eachField <= 12; eachField++)
@@ -314,7 +314,7 @@ for (int eachField = 1; eachField <= 12; eachField++)
 // add components to field 12
 for (int eachField = 1; eachField < 8; eachField++)
 {
-    orcSegment.Fields(12).AddNewComponent(new Component(new HL7Encoding()));
+    orcSegment.Fields(12).AddNewComponent(new Component(message.Encoding));
 }
 
 // add values to components
