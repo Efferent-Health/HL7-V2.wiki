@@ -187,6 +187,8 @@ Some contents may contain forbidden characters like pipes and ampersands. Whenev
 
 ````cSharp
 var obx = new Segment("OBX", new HL7Encoding());
+// OR
+var obx = new Segment("OBX", message.Encoding);
 
 // Not encoded. Will be split into parts.
 obx.AddNewField("70030^Radiologic Exam, Eye, Detection, FB^CDIRadCodes");  
@@ -194,6 +196,8 @@ obx.AddNewField("70030^Radiologic Exam, Eye, Detection, FB^CDIRadCodes");
 // Encoded. Won't be parsed nor split.
 obx.AddNewField(obx.Encoding.Encode("domain.com/resource.html?Action=1&ID=2"));  
 ````
+
+&#9888;&#65039; Segments must have the same encoding as the message. Otherwise, it will fail to serialize a valid message.
 
 ### Copying a segment
 
