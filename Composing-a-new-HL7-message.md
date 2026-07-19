@@ -84,11 +84,11 @@ ack.SetValue("MSH.4", facility);
 ### Update the value of any component
 
 ````cSharp
-message.Segments("PID")[0].Fields(5).Components(1).Value = "Jayant";
+message.Segments("PID")[0].Fields(5).Components(1).Value = "Smith";
 
 // OR
 
-message.SetValue("PID.5.1", "Jayant");
+message.SetValue("PID.5.1", "Smith");
 ````
 
 ### Adding new Segment
