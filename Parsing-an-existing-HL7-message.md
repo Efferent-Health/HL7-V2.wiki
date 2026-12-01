@@ -13,7 +13,7 @@ try
 {
     isParsed = message.ParseMessage();
 }
-catch(Exception ex)
+catch (Exception ex)
 {
     // Handle the exception
 }
@@ -68,15 +68,14 @@ For example if there are multiple IN1 segments
 List<Segment> IN1List = message.Segments("IN1");
 ````
 
-### Access a particular occurrence from multiple IN1s providing the index
-
-Note index 1 will return the 2nd element from list
+### Access a particular segment occurrence 
+i.e. From multiple IN1s providing the index. Note index 1 will return the 2nd element from list
 
 ````cSharp
 Segment IN1_2 = message.Segments("IN1")[1];
 ````
 
-### Get count of IN1s
+### Get count of occurrences of a segemnt
 
 ````cSharp
 int countIN1 = message.Segments("IN1").Count;
@@ -140,7 +139,8 @@ bool isRepeated = message.HasRepetitions("PID.3");
 List<Field> repList = message.Segments("PID")[0].Fields(3).Repetitions();
 ````
 
-### Get a particular repetition i.e. 2nd repetition of PID.3
+### Get a particular repetition 
+i.e. 2nd repetition of PID.3
 
 ````cSharp
 Field PID3_R2 = message.GetValue("PID.3[2]");
@@ -160,7 +160,8 @@ string messageStructure = message.MessageStructure;
 
 ## Accessing Components
 
-### Access particular component i.e. PID.5.1 – Patient Family Name
+### Access a particular component 
+i.e. PID.5.1 – Patient Family Name
 
 ````cSharp
 string PatName1 = message.GetValue("PID.5.1");
