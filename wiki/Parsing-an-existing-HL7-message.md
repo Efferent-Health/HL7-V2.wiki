@@ -181,6 +181,78 @@ bool isSubComponentized = message.Segments("PV1")[0].Fields(7).Components(1).IsS
 bool isSubComponentized = message.IsSubComponentized("PV1.7.1");
 ````
 
+## Safe access with TryGet* methods
+
+The `Fields(int)`, `Components(int)`, `Repetitions(int)` and `SubComponents(int)` methods throw an exception when the requested index does not exist. To avoid exceptions and the need to pre-check counts, use the corresponding `TryGet*` methods. Each returns `true` when the element exists and provides it through an `out` parameter, or returns `false` (with `null` output) when it does not.
+
+### Segment.TryGetField
+
+Retrieves a field by its one-based position without throwing.
+
+````cSharp
+var pv1 = message.Segments("PV1")[0];
+
+if (pv1.TryGetField(44, out Field dischargeDate))
+{
+    string date = dischargeDate.Value; // "199912271408"
+}
+else
+{
+    // field 44 does not exist
+}
+````
+
+### Field.TryGetComponent
+
+Retrieves a component by its one-based position without throwing.
+
+````cSharp
+var field = message.Segments("PID")[0].Fields(5);
+
+if (field.TryGetComponent(1, out Component component))
+{
+    string name = component.Value; // e.g. "Smith"
+}
+else
+{
+    // component 1 does not exist
+}
+````
+
+### Field.TryGetRepetition
+
+Retrieves a repetition by its one-based number without throwing. Returns `false` when the field has no repetitions or the number is out of range.
+
+````cSharp
+var field = message.Segments("PID")[0].Fields(3);
+
+if (field.TryGetRepetition(2, out Field repetition))
+{
+    string value = repetition.Value;
+}
+else
+{
+    // repetition 2 does not exist
+}
+````
+
+### Component.TryGetSubComponent
+
+Retrieves a subcomponent by its one-based position without throwing.
+
+````cSharp
+var component = message.Segments("PV1")[0].Fields(7).Components(1);
+
+if (component.TryGetSubComponent(2, out SubComponent subComponent))
+{
+    string value = subComponent.Value;
+}
+else
+{
+    // subcomponent 2 does not exist
+}
+````
+
 ### Null elements
 
 Null elements (fields, components or subcomponents), also referred to as Present But Null, are expressed in HL7 messages as double quotes, like (see last field):
